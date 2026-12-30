@@ -19,19 +19,31 @@
   <script>
   const form = document.querySelector('form');
   const daftar = document.querySelector('ul');
+  const tugas = [];
+
+  function tampilkan() {
+    tugas.sort((a, b) => a.deadline.localeCompare(b.deadline));
+    daftar.innerHTML = '';
+
+    tugas.forEach(function (t) {
+      const item = document.createElement('li');
+      const tanggal = new Date(t.deadline + 'T00:00').toLocaleDateString('id-ID', {
+        day: 'numeric', month: 'short', year: 'numeric'
+      });
+      item.textContent = t.nama + ' | ' + tanggal;
+      daftar.appendChild(item);
+    });
+  }
 
   form.addEventListener('submit', function (event) {
-    event.preventDefault(); // supaya halaman tidak reload
+    event.preventDefault();
 
-    const nama = form.querySelector('input[type="text"]').value;
-    const deadline = form.querySelector('input[type="date"]').value;
+    tugas.push({
+      nama: form.querySelector('input[type="text"]').value,
+      deadline: form.querySelector('input[type="date"]').value
+    });
 
-    const item = document.createElement('li');
-    item.textContent = nama + ' | ' + deadline;
-    daftar.appendChild(item);
-
-    form.reset(); // kosongkan isian
+    tampilkan();
+    form.reset();
   });
 </script>
-</body>
-</html>
