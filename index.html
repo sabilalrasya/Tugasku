@@ -16,42 +16,48 @@
 
   <h2>Daftar Tugas</h2>
   <ul></ul>
+
   <script>
-  const form = document.querySelector('form');
-  const daftar = document.querySelector('ul');
-  const tugas = [];
+    const form = document.querySelector('form');
+    const daftar = document.querySelector('ul');
+    const tugas = JSON.parse(localStorage.getItem('tugas')) || [];
 
-  function tampilkan() {
-    tugas.sort((a, b) => a.deadline.localeCompare(b.deadline));
-    daftar.innerHTML = '';
+    function tampilkan() {
+      tugas.sort((a, b) => a.deadline.localeCompare(b.deadline));
+      localStorage.setItem('tugas', JSON.stringify(tugas));
+      daftar.innerHTML = '';
 
-    tugas.forEach(function (t) {
-      const item = document.createElement('li');
-      const tanggal = new Date(t.deadline + 'T00:00').toLocaleDateString('id-ID', {
-        day: 'numeric', month: 'short', year: 'numeric'
+      tugas.forEach(function (t) {
+        const item = document.createElement('li');
+        const tanggal = new Date(t.deadline + 'T00:00').toLocaleDateString('id-ID', {
+          day: 'numeric', month: 'short', year: 'numeric'
+        });
+        item.textContent = t.nama + ' | ' + tanggal;
+
+        const tombol = document.createElement('button');
+        tombol.textContent = 'Selesai';
+        tombol.style.marginLeft = '10px';
+        tombol.addEventListener('click', function () {
+          tugas.splice(tugas.indexOf(t), 1);
+          tampilkan();
+        });
+
+        item.appendChild(tombol);
+        daftar.appendChild(item);
       });
-      item.textContent = t.nama + ' | ' + tanggal;
-      const tombol = document.createElement('button');
-tombol.textContent = 'Selesai';
-tombol.style.marginLeft = '10px';
-tombol.addEventListener('click', function () {
-  tugas.splice(tugas.indexOf(t), 1); // Hapus Tugas Ini
-  tampilkan();
-});
-item.appendChild(tombol);
-      daftar.appendChild(item);
-    });
-  }
+    }
 
-  form.addEventListener('submit', function (event) {
-    event.preventDefault();
-
-    tugas.push({
-      nama: form.querySelector('input[type="text"]').value,
-      deadline: form.querySelector('input[type="date"]').value
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      tugas.push({
+        nama: form.querySelector('input[type="text"]').value,
+        deadline: form.querySelector('input[type="date"]').value
+      });
+      tampilkan();
+      form.reset();
     });
 
     tampilkan();
-    form.reset();
-  });
-</script>
+  </script>
+</body>
+</html>
