@@ -16,5 +16,22 @@
 
   <h2>Daftar Tugas</h2>
   <ul></ul>
+  <script>
+  const form = document.querySelector('form');
+  const daftar = document.querySelector('ul');
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault(); // supaya halaman tidak reload
+
+    const nama = form.querySelector('input[type="text"]').value;
+    const deadline = form.querySelector('input[type="date"]').value;
+
+    const item = document.createElement('li');
+    item.textContent = nama + ' | ' + deadline;
+    daftar.appendChild(item);
+
+    form.reset(); // kosongkan isian
+  });
+</script>
 </body>
 </html>
