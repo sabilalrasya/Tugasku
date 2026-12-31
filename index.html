@@ -7,12 +7,13 @@
 </head>
 <body>
   <h1>TugasKu</h1>
-  <p>Aplikasi pencatat tugas kuliah, biar deadline nggak kelewat!</p>
-  
+  <p>Aplikasi pencatat tugas kuliah, biar deadline nggak kelewat.</p>
+
   <h2>Tambah Tugas</h2>
   <form>
-    <p>Nama tugas: <input type="text" required></p>
-    <p>Deadline: <input type="date" required></p>
+    <p>Nama tugas: <input type="text" id="nama" required></p>
+    <p>Deadline: <input type="date" id="deadline" required></p>
+    <p>Mau dikerjakan Kapan? (boleh kosong): <input type="datetime-local" id="jadwal"></p>
     <button>+ Tambahkan Tugasmu</button>
   </form>
 
@@ -23,6 +24,7 @@
     const form = document.querySelector('form');
     const daftar = document.querySelector('ul');
     const tugas = JSON.parse(localStorage.getItem('tugas')) || [];
+    const format = { day: 'numeric', month: 'short', year: 'numeric' };
 
     function tampilkan() {
       tugas.sort((a, b) => a.deadline.localeCompare(b.deadline));
@@ -31,10 +33,13 @@
 
       tugas.forEach(function (t) {
         const item = document.createElement('li');
-        const tanggal = new Date(t.deadline + 'T00:00').toLocaleDateString('id-ID', {
-          day: 'numeric', month: 'short', year: 'numeric'
-        });
-        item.textContent = t.nama + ' | ' + tanggal;
+        let teks = t.nama + ' | Deadline: ' +
+          new Date(t.deadline + 'T00:00').toLocaleDateString('id-ID', format);
+        if (t.jadwal) {
+          teks += ' | Dikerjakan: ' + new Date(t.jadwal).toLocaleString('id-ID',
+            { ...format, hour: '2-digit', minute: '2-digit' });
+        }
+        item.textContent = teks;
 
         const tombol = document.createElement('button');
         tombol.textContent = 'Selesai';
@@ -52,8 +57,9 @@
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       tugas.push({
-        nama: form.querySelector('input[type="text"]').value,
-        deadline: form.querySelector('input[type="date"]').value
+        nama: document.querySelector('#nama').value,
+        deadline: document.querySelector('#deadline').value,
+        jadwal: document.querySelector('#jadwal').value
       });
       tampilkan();
       form.reset();
