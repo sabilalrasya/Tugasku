@@ -41,6 +41,17 @@ function keKalender(t) {
   link.click();
 }
 
+let yangDiedit = null;
+
+function editTugas(t) {
+  yangDiedit = t;
+  ['nama', 'matkul', 'deadline', 'jadwal'].forEach(function (id) {
+    document.querySelector('#' + id).value = t[id] || '';
+  });
+  form.querySelector('button').textContent = 'Simpan Perubahan';
+  form.scrollIntoView({ behavior: 'smooth' });
+}
+
 function tampilkan() {
     document.querySelector('#tabAktif').classList.toggle('dipilih', !lihatSelesai);
     document.querySelector('#tabSelesai').classList.toggle('dipilih', lihatSelesai);
@@ -91,6 +102,7 @@ function tampilkan() {
             tampilkan();
         });
         if (!t.selesai) buatTombol(item, '📅 Kalender', () => keKalender(t));
+        if (!t.selesai) buatTombol(item, '✏️ Edit', () => editTugas(t));
         if (t.selesai) {
             buatTombol(item, 'Hapus', function () {
                 if (confirm('Hapus permanen "' + t.nama + '"?')) {
@@ -113,12 +125,16 @@ function tampilkan() {
 
 form.addEventListener('submit', function (event) {
     event.preventDefault();
-    tugas.push({
+    const data = {
         nama: document.querySelector('#nama').value,
         matkul: document.querySelector('#matkul').value,
         deadline: document.querySelector('#deadline').value,
         jadwal: document.querySelector('#jadwal').value
-    });
+    };
+    if (yangDiedit) Object.assign(yangDiedit, data);
+    else tugas.push(data);
+    yangDiedit = null;
+    form.querySelector('button').textContent = '+ Tambahkan Tugasmu';
     tampilkan();
     form.reset();
 });
