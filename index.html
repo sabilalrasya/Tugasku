@@ -10,9 +10,21 @@
     margin: 0 auto;
     padding: 24px 20px;
   }
-  h1 { font-size: 32px; margin: 0; }
-  h1 + p { color: #64748b; margin-top: 0; }
-  h2 { font-size: 18px; }
+
+  h1 {
+    font-size: 32px;
+    margin: 0;
+  }
+
+  h1+p {
+    color: #64748b;
+    margin-top: 0;
+  }
+
+  h2 {
+    font-size: 18px;
+  }
+
   form {
     background: linear-gradient(135deg, #9333ea, #4f46e5);
     color: white;
@@ -21,6 +33,7 @@
     border-radius: 24px;
     box-shadow: 0 12px 24px rgba(79, 70, 229, 0.3);
   }
+
   input {
     display: block;
     box-sizing: border-box;
@@ -32,7 +45,12 @@
     color: white;
     font: inherit;
   }
-  input:focus { outline: none; border-bottom: 2px solid white; }
+
+  input:focus {
+    outline: none;
+    border-bottom: 2px solid white;
+  }
+
   button {
     border: none;
     border-radius: 999px;
@@ -40,8 +58,18 @@
     font: 600 14px 'Poppins', Arial, sans-serif;
     cursor: pointer;
   }
-  form button { width: 100%; background: white; color: #4f46e5; }
-  ul { list-style: none; padding: 0; }
+
+  form button {
+    width: 100%;
+    background: white;
+    color: #4f46e5;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
   li {
     position: relative;
     background: white;
@@ -51,6 +79,7 @@
     font-size: 14px;
     box-shadow: 0 6px 16px rgba(30, 27, 75, 0.08);
   }
+
   li::before {
     content: '📝';
     position: absolute;
@@ -63,6 +92,7 @@
     border-radius: 12px;
     background: linear-gradient(135deg, #9333ea, #4f46e5);
   }
+
   li button {
     display: block;
     margin: 10px 0 0 !important;
@@ -70,12 +100,61 @@
     background: #ede9fe;
     color: #4f46e5;
   }
+
+  form p {
+    font-weight: 700;
+  }
+
+  form input {
+    font-weight: 400;
+  }
+
+  .judul {
+    font-weight: 600;
+    font-size: 16px;
+  }
+
+  .info {
+    color: #475569;
+    margin-top: 4px;
+  }
+
+  .notif {
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  li button {
+    display: inline-block;
+    margin: 10px 8px 0 0 !important;
+  }
+
+  li button.hapus {
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+
+  #tabAktif,
+  #tabSelesai {
+    background: white;
+    color: #4f46e5;
+    border: 2px solid #4f46e5;
+    margin-right: 8px;
+  }
+
+  #tabAktif.dipilih,
+  #tabSelesai.dipilih {
+    background: #4f46e5;
+    color: white;
+  }
 </style>
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TugasKu</title>
 </head>
+
 <body>
   <h1>TugasKu</h1>
   <p>Aplikasi pencatat tugas kuliah, biar deadline nggak kelewat.</p>
@@ -105,6 +184,8 @@
     const format = { day: 'numeric', month: 'short', year: 'numeric' };
 
     function tampilkan() {
+      document.querySelector('#tabAktif').classList.toggle('dipilih', !lihatSelesai);
+      document.querySelector('#tabSelesai').classList.toggle('dipilih', lihatSelesai);
       const jam = new Date().getHours();
       const sapa = jam < 11 ? '🌤️ Pagi' : jam < 15 ? '☀️ Siang' : jam < 18 ? '🌇 Sore' : '🌙 Malam';
       const sisaTugas = tugas.filter(t => !t.selesai).length;
@@ -124,7 +205,7 @@
         if (Boolean(t.selesai) !== lihatSelesai) return;
         const item = document.createElement('li');
         let teks = (t.matkul ? '📚 ' + t.matkul + ': ' : '') + t.nama
-          new Date(t.deadline + 'T00:00').toLocaleDateString('id-ID', format);
+        new Date(t.deadline + 'T00:00').toLocaleDateString('id-ID', format);
         if (t.jadwal) {
           teks += ' | Dikerjakan: ' + new Date(t.jadwal).toLocaleString('id-ID',
             { ...format, hour: '2-digit', minute: '2-digit' });
@@ -135,14 +216,26 @@
         if (sisa < 0) label = '😱 Telat nih! ';
         else if (sisa === 0) label = '🏃 Gas hari ini! ';
         else if (sisa === 1) label = '👀 Besok lho! ';
-        item.textContent = (t.selesai ? '' : label) + teks;
+        function baris(isi, kelas) {
+          const el = document.createElement('div');
+          el.textContent = isi;
+          el.className = kelas;
+          item.appendChild(el);
+        }
+        if (!t.selesai && label) baris(label, 'notif');
+        baris(t.nama, 'judul');
+        if (t.matkul) baris('📚 ' + t.matkul, 'info');
+        baris('📅 Deadline: ' + new Date(t.deadline + 'T00:00').toLocaleDateString('id-ID', format), 'info');
+        if (t.jadwal) baris('⏰ Dikerjakan: ' + new Date(t.jadwal).toLocaleString('id-ID',
+          { ...format, hour: '2-digit', minute: '2-digit' }), 'info');
+
         if (!t.selesai) {
-        let warna = '#22c55e';          // hijau: masih santai
-        if (sisa < 0) warna = '#ef4444';        // merah: terlewat
-        else if (sisa === 0) warna = '#f97316'; // oranye: hari ini
-        else if (sisa === 1) warna = '#eab308'; // kuning: besok
-        item.style.borderLeft = '8px solid ' + warna;
-      }
+          let warna = '#22c55e';          // hijau: masih santai
+          if (sisa < 0) warna = '#ef4444';        // merah: terlewat
+          else if (sisa === 0) warna = '#f97316'; // oranye: hari ini
+          else if (sisa === 1) warna = '#eab308'; // kuning: besok
+          item.style.borderLeft = '8px solid ' + warna;
+        }
 
         const tombol = document.createElement('button');
         tombol.textContent = t.selesai ? 'Kembalikan' : 'Selesai';
@@ -153,15 +246,27 @@
         });
 
         item.appendChild(tombol);
+        if (t.selesai) {
+          const hapus = document.createElement('button');
+          hapus.textContent = 'Hapus';
+          hapus.className = 'hapus';
+          hapus.onclick = function () {
+            if (confirm('Hapus permanen "' + t.nama + '"?')) {
+              tugas.splice(tugas.indexOf(t), 1);
+              tampilkan();
+            }
+          };
+          item.appendChild(hapus);
+        }
         daftar.appendChild(item);
       });
       if (daftar.children.length === 0) {
         daftar.innerHTML = '<p style="text-align:center; padding:24px; color:#64748b;">' +
-         (lihatSelesai
-          ? '<span style="font-size:48px">📭</span><br>Belum ada yang beres. Yuk, cicil satu!'
-          : '<span style="font-size:48px">🛌</span><br>Kosong melompong! Waktunya rebahan') +
-        '</p>';
-}
+          (lihatSelesai
+            ? '<span style="font-size:48px">📭</span><br>Belum ada yang beres. Yuk, cicil satu!'
+            : '<span style="font-size:48px">🛌</span><br>Kosong melompong! Waktunya rebahan') +
+          '</p>';
+      }
     }
 
     form.addEventListener('submit', function (event) {
@@ -179,4 +284,5 @@
     tampilkan();
   </script>
 </body>
+
 </html>
