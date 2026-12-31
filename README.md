@@ -24,6 +24,11 @@ https://sabilalrasya.github.io/Tugasku/
 - Tandai selesai
 - Data tersimpan di browser
 - Label pengingat deadline
+- Kembalikan tugas yang selesai
+- Mata kuliah di setiap tugas
+- Tampilan sapaan dan ringkasan
+- Tampilan saat kosong 
+- Warna kartu sesuai urgensi
 
 ## Masukan Pengguna
 - User 1: deskripsi aplikasi, teks tombol, judul form
