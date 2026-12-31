@@ -1,0 +1,9 @@
+{
+  "name": "TugasKu",
+  "short_name": "TugasKu",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f1f5ff",
+  "theme_color": "#6d3ae0",
+  "icons": [{ "src": "logo.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
