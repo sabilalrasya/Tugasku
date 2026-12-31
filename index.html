@@ -135,6 +135,13 @@
         else if (sisa === 0) label = '🏃 Gas hari ini! ';
         else if (sisa === 1) label = '👀 Besok lho! ';
         item.textContent = (t.selesai ? '' : label) + teks;
+        if (!t.selesai) {
+        let warna = '#22c55e';          // hijau: masih santai
+        if (sisa < 0) warna = '#ef4444';        // merah: terlewat
+        else if (sisa === 0) warna = '#f97316'; // oranye: hari ini
+        else if (sisa === 1) warna = '#eab308'; // kuning: besok
+        item.style.borderLeft = '8px solid ' + warna;
+      }
 
         const tombol = document.createElement('button');
         tombol.textContent = t.selesai ? 'Kembalikan' : 'Selesai';
