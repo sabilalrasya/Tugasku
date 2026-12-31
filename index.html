@@ -79,6 +79,7 @@
 <body>
   <h1>TugasKu</h1>
   <p>Aplikasi pencatat tugas kuliah, biar deadline nggak kelewat.</p>
+  <p id="ringkasan" style="font-weight:600; color:#4f46e5;"></p>
 
   <h2>Tambah Tugas</h2>
   <form>
@@ -103,6 +104,17 @@
     const format = { day: 'numeric', month: 'short', year: 'numeric' };
 
     function tampilkan() {
+      const jam = new Date().getHours();
+      const sapa = jam < 11 ? '🌤️ Pagi' : jam < 15 ? '☀️ Siang' : jam < 18 ? '🌇 Sore' : '🌙 Malam';
+      const sisaTugas = tugas.filter(t => !t.selesai).length;
+
+      let pesan;
+      if (sisaTugas === 0) pesan = 'Bersih total! Kamu keren banget 🏆';
+      else if (sisaTugas <= 2) pesan = 'Cuma ' + sisaTugas + ' tugas, sikat sekarang! ⚡';
+      else if (sisaTugas <= 5) pesan = 'Ada ' + sisaTugas + ' tugas, cicil yuk! 💪';
+      else pesan = 'Waduh, ' + sisaTugas + ' tugas! Mode serius ON 🔥';
+
+      document.querySelector('#ringkasan').textContent = sapa + ', Pejuang Deadline! ' + pesan;
       tugas.sort((a, b) => a.deadline.localeCompare(b.deadline));
       localStorage.setItem('tugas', JSON.stringify(tugas));
       daftar.innerHTML = '';
