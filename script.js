@@ -1,0 +1,99 @@
+const form = document.querySelector('form');
+const daftar = document.querySelector('ul');
+const tugas = JSON.parse(localStorage.getItem('tugas')) || [];
+const format = { day: 'numeric', month: 'short', year: 'numeric' };
+let lihatSelesai = false;
+document.querySelector('#tabAktif').onclick = function () { lihatSelesai = false; tampilkan(); };
+document.querySelector('#tabSelesai').onclick = function () { lihatSelesai = true; tampilkan(); };
+
+function buatTombol(item, teks, aksi) {
+    const tombol = document.createElement('button');
+    tombol.textContent = teks;
+    tombol.onclick = aksi;
+    item.appendChild(tombol);
+    return tombol;
+}
+
+function tampilkan() {
+    document.querySelector('#tabAktif').classList.toggle('dipilih', !lihatSelesai);
+    document.querySelector('#tabSelesai').classList.toggle('dipilih', lihatSelesai);
+
+    const jam = new Date().getHours();
+    const sapa = jam < 11 ? '🌤️ Pagi' : jam < 15 ? '☀️ Siang' : jam < 18 ? '🌇 Sore' : '🌙 Malam';
+    const jumlah = tugas.filter(t => !t.selesai).length;
+    let pesan;
+    if (jumlah === 0) pesan = 'Bersih total! Kamu keren banget 🏆';
+    else if (jumlah <= 2) pesan = 'Cuma ' + jumlah + ' tugas, sikat sekarang! ⚡';
+    else if (jumlah <= 5) pesan = 'Ada ' + jumlah + ' tugas, cicil yuk! 💪';
+    else pesan = 'Waduh, ' + jumlah + ' tugas! Mode serius ON 🔥';
+    document.querySelector('#ringkasan').textContent = sapa + ', Pejuang Deadline! ' + pesan;
+
+    tugas.sort((a, b) => a.deadline.localeCompare(b.deadline));
+    localStorage.setItem('tugas', JSON.stringify(tugas));
+    daftar.innerHTML = '';
+
+    tugas.forEach(function (t) {
+        if (Boolean(t.selesai) !== lihatSelesai) return;
+        const item = document.createElement('li');
+
+        function baris(isi, kelas) {
+            const el = document.createElement('div');
+            el.textContent = isi;
+            el.className = kelas;
+            item.appendChild(el);
+        }
+
+        if (!t.selesai) {
+            const hariIni = new Date().setHours(0, 0, 0, 0);
+            const sisa = Math.round((new Date(t.deadline + 'T00:00') - hariIni) / 86400000);
+            let warna = '#22c55e';
+            if (sisa < 0) { warna = '#ef4444'; baris('😱 Telat nih!', 'notif'); }
+            else if (sisa === 0) { warna = '#f97316'; baris('🏃 Gas hari ini!', 'notif'); }
+            else if (sisa === 1) { warna = '#eab308'; baris('👀 Besok lho!', 'notif'); }
+            item.style.borderLeft = '8px solid ' + warna;
+        }
+
+        baris(t.nama, 'judul');
+        if (t.matkul) baris('📚 ' + t.matkul, 'info');
+        baris('📅 Deadline: ' + new Date(t.deadline + 'T00:00').toLocaleDateString('id-ID', format), 'info');
+        if (t.jadwal) baris('⏰ Dikerjakan: ' + new Date(t.jadwal).toLocaleString('id-ID',
+            { ...format, hour: '2-digit', minute: '2-digit' }), 'info');
+
+        buatTombol(item, t.selesai ? 'Kembalikan' : 'Selesai', function () {
+            t.selesai = !t.selesai;
+            tampilkan();
+        });
+        if (t.selesai) {
+            buatTombol(item, 'Hapus', function () {
+                if (confirm('Hapus permanen "' + t.nama + '"?')) {
+                    tugas.splice(tugas.indexOf(t), 1);
+                    tampilkan();
+                }
+            }).className = 'hapus';
+        }
+        daftar.appendChild(item);
+    });
+
+    if (daftar.children.length === 0) {
+        daftar.innerHTML = '<p style="text-align:center; padding:24px; color:#64748b;">' +
+            (lihatSelesai
+                ? '<span style="font-size:48px">📭</span><br>Belum ada yang beres. Yuk, cicil satu!'
+                : '<span style="font-size:48px">🛌</span><br>Kosong melompong! Waktunya rebahan') +
+            '</p>';
+    }
+}
+
+form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    tugas.push({
+        nama: document.querySelector('#nama').value,
+        matkul: document.querySelector('#matkul').value,
+        deadline: document.querySelector('#deadline').value,
+        jadwal: document.querySelector('#jadwal').value
+    });
+    tampilkan();
+    form.reset();
+});
+
+tampilkan();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
