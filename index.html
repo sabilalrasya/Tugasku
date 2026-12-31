@@ -110,7 +110,13 @@
           teks += ' | Dikerjakan: ' + new Date(t.jadwal).toLocaleString('id-ID',
             { ...format, hour: '2-digit', minute: '2-digit' });
         }
-        item.textContent = teks;
+        const hariIni = new Date().setHours(0, 0, 0, 0);
+        const sisa = Math.round((new Date(t.deadline + 'T00:00') - hariIni) / 86400000);
+        let label = '';
+        if (sisa < 0) label = '😱 Telat nih! ';
+        else if (sisa === 0) label = '🏃 Gas hari ini! ';
+        else if (sisa === 1) label = '👀 Besok lho! ';
+        item.textContent = label + teks;
 
         const tombol = document.createElement('button');
         tombol.textContent = 'Selesai';
