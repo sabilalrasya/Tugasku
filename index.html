@@ -84,6 +84,7 @@
   <h2>Tambah Tugas</h2>
   <form>
     <p>Nama tugas: <input type="text" id="nama" required></p>
+    <p>Mata kuliah (boleh kosong): <input type="text" id="matkul"></p>
     <p>Deadline: <input type="date" id="deadline" required></p>
     <p>Mau dikerjakan Kapan? (boleh kosong): <input type="datetime-local" id="jadwal"></p>
     <button>+ Tambahkan Tugasmu</button>
@@ -122,7 +123,7 @@
       tugas.forEach(function (t) {
         if (Boolean(t.selesai) !== lihatSelesai) return;
         const item = document.createElement('li');
-        let teks = t.nama + ' | Deadline: ' +
+        let teks = (t.matkul ? '📚 ' + t.matkul + ': ' : '') + t.nama
           new Date(t.deadline + 'T00:00').toLocaleDateString('id-ID', format);
         if (t.jadwal) {
           teks += ' | Dikerjakan: ' + new Date(t.jadwal).toLocaleString('id-ID',
@@ -167,6 +168,7 @@
       event.preventDefault();
       tugas.push({
         nama: document.querySelector('#nama').value,
+        matkul: document.querySelector('#matkul').value,
         deadline: document.querySelector('#deadline').value,
         jadwal: document.querySelector('#jadwal').value
       });
