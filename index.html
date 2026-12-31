@@ -1,162 +1,36 @@
 <!DOCTYPE html>
 <html lang="id">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-  body {
-    font-family: 'Poppins', Arial, sans-serif;
-    background: #f1f5ff;
-    color: #1e1b4b;
-    max-width: 420px;
-    margin: 0 auto;
-    padding: 24px 20px;
-  }
-
-  h1 {
-    font-size: 32px;
-    margin: 0;
-  }
-
-  h1+p {
-    color: #64748b;
-    margin-top: 0;
-  }
-
-  h2 {
-    font-size: 18px;
-  }
-
-  form {
-    background: linear-gradient(135deg, #9333ea, #4f46e5);
-    color: white;
-    color-scheme: dark;
-    padding: 8px 22px 22px;
-    border-radius: 24px;
-    box-shadow: 0 12px 24px rgba(79, 70, 229, 0.3);
-  }
-
-  input {
-    display: block;
-    box-sizing: border-box;
-    width: 100%;
-    padding: 8px 0;
-    border: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
-    background: transparent;
-    color: white;
-    font: inherit;
-  }
-
-  input:focus {
-    outline: none;
-    border-bottom: 2px solid white;
-  }
-
-  button {
-    border: none;
-    border-radius: 999px;
-    padding: 12px 18px;
-    font: 600 14px 'Poppins', Arial, sans-serif;
-    cursor: pointer;
-  }
-
-  form button {
-    width: 100%;
-    background: white;
-    color: #4f46e5;
-  }
-
-  ul {
-    list-style: none;
-    padding: 0;
-  }
-
-  li {
-    position: relative;
-    background: white;
-    border-radius: 18px;
-    padding: 16px 16px 16px 72px;
-    margin-bottom: 12px;
-    font-size: 14px;
-    box-shadow: 0 6px 16px rgba(30, 27, 75, 0.08);
-  }
-
-  li::before {
-    content: '📝';
-    position: absolute;
-    left: 16px;
-    top: 16px;
-    width: 42px;
-    height: 42px;
-    line-height: 42px;
-    text-align: center;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #9333ea, #4f46e5);
-  }
-
-  li button {
-    display: block;
-    margin: 10px 0 0 !important;
-    padding: 7px 16px;
-    background: #ede9fe;
-    color: #4f46e5;
-  }
-
-  form p {
-    font-weight: 700;
-  }
-
-  form input {
-    font-weight: 400;
-  }
-
-  .judul {
-    font-weight: 600;
-    font-size: 16px;
-  }
-
-  .info {
-    color: #475569;
-    margin-top: 4px;
-  }
-
-  .notif {
-    font-weight: 600;
-    margin-bottom: 4px;
-  }
-
-  li button {
-    display: inline-block;
-    margin: 10px 8px 0 0 !important;
-  }
-
-  li button.hapus {
-    background: #fee2e2;
-    color: #b91c1c;
-  }
-
-  #tabAktif,
-  #tabSelesai {
-    background: white;
-    color: #4f46e5;
-    border: 2px solid #4f46e5;
-    margin-right: 8px;
-  }
-
-  #tabAktif.dipilih,
-  #tabSelesai.dipilih {
-    background: #4f46e5;
-    color: white;
-  }
-</style>
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TugasKu</title>
+  <link rel="icon" href="logo.svg?v=2" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Poppins', Arial, sans-serif; background: #f1f5ff; color: #1e1b4b; max-width: 420px; margin: 0 auto; padding: 24px 20px; }
+    h1 { font-size: 32px; margin: 0; }
+    h1 + p { color: #64748b; margin-top: 0; }
+    h2 { font-size: 18px; }
+    form { background: linear-gradient(135deg, #9333ea, #4f46e5); color: white; color-scheme: dark; padding: 8px 22px 22px; border-radius: 24px; box-shadow: 0 12px 24px rgba(79,70,229,0.3); }
+    form p { font-weight: 700; }
+    input { display: block; box-sizing: border-box; width: 100%; padding: 8px 0; border: none; border-bottom: 1px solid rgba(255,255,255,0.4); background: transparent; color: white; font: inherit; font-weight: 400; }
+    input:focus { outline: none; border-bottom: 2px solid white; }
+    button { border: none; border-radius: 999px; padding: 12px 18px; font: 600 14px 'Poppins', Arial, sans-serif; cursor: pointer; }
+    form button { width: 100%; background: white; color: #4f46e5; }
+    ul { list-style: none; padding: 0; }
+    li { position: relative; background: white; border-radius: 18px; padding: 16px 16px 16px 72px; margin-bottom: 12px; font-size: 14px; box-shadow: 0 6px 16px rgba(30,27,75,0.08); }
+    li::before { content: '📝'; position: absolute; left: 16px; top: 16px; width: 42px; height: 42px; line-height: 42px; text-align: center; border-radius: 12px; background: linear-gradient(135deg, #9333ea, #4f46e5); }
+    .judul { font-weight: 600; font-size: 16px; }
+    .info { color: #475569; margin-top: 4px; }
+    .notif { font-weight: 600; margin-bottom: 4px; }
+    li button { display: inline-block; margin: 10px 8px 0 0; padding: 7px 16px; background: #ede9fe; color: #4f46e5; }
+    li button.hapus { background: #fee2e2; color: #b91c1c; }
+    #tabAktif, #tabSelesai { background: white; color: #4f46e5; border: 2px solid #4f46e5; margin-right: 8px; }
+    #tabAktif.dipilih, #tabSelesai.dipilih { background: #4f46e5; color: white; }
+  </style>
 </head>
-
 <body>
-  <h1>TugasKu</h1>
+  <h1><img src="logo.svg" alt="" width="44" height="44" style="vertical-align:middle; margin-right:10px;">TugasKu</h1>
   <p>Aplikasi pencatat tugas kuliah, biar deadline nggak kelewat.</p>
   <p id="ringkasan" style="font-weight:600; color:#4f46e5;"></p>
 
@@ -165,7 +39,7 @@
     <p>Nama tugas: <input type="text" id="nama" required></p>
     <p>Mata kuliah (boleh kosong): <input type="text" id="matkul"></p>
     <p>Deadline: <input type="date" id="deadline" required></p>
-    <p>Mau dikerjakan Kapan? (boleh kosong): <input type="datetime-local" id="jadwal"></p>
+    <p>Mau dikerjakan kapan? (boleh kosong): <input type="datetime-local" id="jadwal"></p>
     <button>+ Tambahkan Tugasmu</button>
   </form>
 
@@ -178,25 +52,33 @@
     const form = document.querySelector('form');
     const daftar = document.querySelector('ul');
     const tugas = JSON.parse(localStorage.getItem('tugas')) || [];
+    const format = { day: 'numeric', month: 'short', year: 'numeric' };
     let lihatSelesai = false;
     document.querySelector('#tabAktif').onclick = function () { lihatSelesai = false; tampilkan(); };
     document.querySelector('#tabSelesai').onclick = function () { lihatSelesai = true; tampilkan(); };
-    const format = { day: 'numeric', month: 'short', year: 'numeric' };
+
+    function buatTombol(item, teks, aksi) {
+      const tombol = document.createElement('button');
+      tombol.textContent = teks;
+      tombol.onclick = aksi;
+      item.appendChild(tombol);
+      return tombol;
+    }
 
     function tampilkan() {
       document.querySelector('#tabAktif').classList.toggle('dipilih', !lihatSelesai);
       document.querySelector('#tabSelesai').classList.toggle('dipilih', lihatSelesai);
+
       const jam = new Date().getHours();
       const sapa = jam < 11 ? '🌤️ Pagi' : jam < 15 ? '☀️ Siang' : jam < 18 ? '🌇 Sore' : '🌙 Malam';
-      const sisaTugas = tugas.filter(t => !t.selesai).length;
-
+      const jumlah = tugas.filter(t => !t.selesai).length;
       let pesan;
-      if (sisaTugas === 0) pesan = 'Bersih total! Kamu keren banget 🏆';
-      else if (sisaTugas <= 2) pesan = 'Cuma ' + sisaTugas + ' tugas, sikat sekarang! ⚡';
-      else if (sisaTugas <= 5) pesan = 'Ada ' + sisaTugas + ' tugas, cicil yuk! 💪';
-      else pesan = 'Waduh, ' + sisaTugas + ' tugas! Mode serius ON 🔥';
-
+      if (jumlah === 0) pesan = 'Bersih total! Kamu keren banget 🏆';
+      else if (jumlah <= 2) pesan = 'Cuma ' + jumlah + ' tugas, sikat sekarang! ⚡';
+      else if (jumlah <= 5) pesan = 'Ada ' + jumlah + ' tugas, cicil yuk! 💪';
+      else pesan = 'Waduh, ' + jumlah + ' tugas! Mode serius ON 🔥';
       document.querySelector('#ringkasan').textContent = sapa + ', Pejuang Deadline! ' + pesan;
+
       tugas.sort((a, b) => a.deadline.localeCompare(b.deadline));
       localStorage.setItem('tugas', JSON.stringify(tugas));
       daftar.innerHTML = '';
@@ -204,62 +86,45 @@
       tugas.forEach(function (t) {
         if (Boolean(t.selesai) !== lihatSelesai) return;
         const item = document.createElement('li');
-        let teks = (t.matkul ? '📚 ' + t.matkul + ': ' : '') + t.nama
-        new Date(t.deadline + 'T00:00').toLocaleDateString('id-ID', format);
-        if (t.jadwal) {
-          teks += ' | Dikerjakan: ' + new Date(t.jadwal).toLocaleString('id-ID',
-            { ...format, hour: '2-digit', minute: '2-digit' });
-        }
-        const hariIni = new Date().setHours(0, 0, 0, 0);
-        const sisa = Math.round((new Date(t.deadline + 'T00:00') - hariIni) / 86400000);
-        let label = '';
-        if (sisa < 0) label = '😱 Telat nih! ';
-        else if (sisa === 0) label = '🏃 Gas hari ini! ';
-        else if (sisa === 1) label = '👀 Besok lho! ';
+
         function baris(isi, kelas) {
           const el = document.createElement('div');
           el.textContent = isi;
           el.className = kelas;
           item.appendChild(el);
         }
-        if (!t.selesai && label) baris(label, 'notif');
+
+        if (!t.selesai) {
+          const hariIni = new Date().setHours(0, 0, 0, 0);
+          const sisa = Math.round((new Date(t.deadline + 'T00:00') - hariIni) / 86400000);
+          let warna = '#22c55e';
+          if (sisa < 0) { warna = '#ef4444'; baris('😱 Telat nih!', 'notif'); }
+          else if (sisa === 0) { warna = '#f97316'; baris('🏃 Gas hari ini!', 'notif'); }
+          else if (sisa === 1) { warna = '#eab308'; baris('👀 Besok lho!', 'notif'); }
+          item.style.borderLeft = '8px solid ' + warna;
+        }
+
         baris(t.nama, 'judul');
         if (t.matkul) baris('📚 ' + t.matkul, 'info');
         baris('📅 Deadline: ' + new Date(t.deadline + 'T00:00').toLocaleDateString('id-ID', format), 'info');
         if (t.jadwal) baris('⏰ Dikerjakan: ' + new Date(t.jadwal).toLocaleString('id-ID',
           { ...format, hour: '2-digit', minute: '2-digit' }), 'info');
 
-        if (!t.selesai) {
-          let warna = '#22c55e';          // hijau: masih santai
-          if (sisa < 0) warna = '#ef4444';        // merah: terlewat
-          else if (sisa === 0) warna = '#f97316'; // oranye: hari ini
-          else if (sisa === 1) warna = '#eab308'; // kuning: besok
-          item.style.borderLeft = '8px solid ' + warna;
-        }
-
-        const tombol = document.createElement('button');
-        tombol.textContent = t.selesai ? 'Kembalikan' : 'Selesai';
-        tombol.style.marginLeft = '10px';
-        tombol.addEventListener('click', function () {
+        buatTombol(item, t.selesai ? 'Kembalikan' : 'Selesai', function () {
           t.selesai = !t.selesai;
           tampilkan();
         });
-
-        item.appendChild(tombol);
         if (t.selesai) {
-          const hapus = document.createElement('button');
-          hapus.textContent = 'Hapus';
-          hapus.className = 'hapus';
-          hapus.onclick = function () {
+          buatTombol(item, 'Hapus', function () {
             if (confirm('Hapus permanen "' + t.nama + '"?')) {
               tugas.splice(tugas.indexOf(t), 1);
               tampilkan();
             }
-          };
-          item.appendChild(hapus);
+          }).className = 'hapus';
         }
         daftar.appendChild(item);
       });
+
       if (daftar.children.length === 0) {
         daftar.innerHTML = '<p style="text-align:center; padding:24px; color:#64748b;">' +
           (lihatSelesai
@@ -284,5 +149,4 @@
     tampilkan();
   </script>
 </body>
-
 </html>
