@@ -14,6 +14,33 @@ function buatTombol(item, teks, aksi) {
     return tombol;
 }
 
+function keKalender(t) {
+  const besok = new Date(t.deadline + 'T00:00');
+  besok.setDate(besok.getDate() + 1);
+  const dua = n => String(n).padStart(2, '0');
+  const mulai = t.deadline.replaceAll('-', '');
+  const akhir = besok.getFullYear() + dua(besok.getMonth() + 1) + dua(besok.getDate());
+  const judul = 'Deadline: ' + t.nama;
+
+  if (!/iPhone|iPad/.test(navigator.userAgent)) {
+    window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text=' +
+      encodeURIComponent(judul) + '&dates=' + mulai + '/' + akhir);
+    return;
+  }
+
+  const isi = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//TugasKu//ID', 'BEGIN:VEVENT',
+    'UID:' + Date.now() + '@tugasku',
+    'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d{3}/g, ''),
+    'DTSTART;VALUE=DATE:' + mulai, 'DTEND;VALUE=DATE:' + akhir,
+    'SUMMARY:' + judul.replace(/[\\;,]/g, '\\$&'),
+    'BEGIN:VALARM', 'TRIGGER:-PT15H', 'ACTION:DISPLAY', 'DESCRIPTION:Besok deadline', 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([isi], { type: 'text/calendar' }));
+  link.download = 'tugas.ics';
+  link.click();
+}
+
 function tampilkan() {
     document.querySelector('#tabAktif').classList.toggle('dipilih', !lihatSelesai);
     document.querySelector('#tabSelesai').classList.toggle('dipilih', lihatSelesai);
@@ -63,6 +90,7 @@ function tampilkan() {
             t.selesai = !t.selesai;
             tampilkan();
         });
+        if (!t.selesai) buatTombol(item, '📅 Kalender', () => keKalender(t));
         if (t.selesai) {
             buatTombol(item, 'Hapus', function () {
                 if (confirm('Hapus permanen "' + t.nama + '"?')) {
