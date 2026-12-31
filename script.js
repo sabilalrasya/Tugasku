@@ -53,6 +53,24 @@ function editTugas(t) {
 }
 
 function tampilkan() {
+const senin = new Date();
+senin.setHours(0, 0, 0, 0);
+senin.setDate(senin.getDate() - ((senin.getDay() + 6) % 7));
+const seninDepan = new Date(senin);
+seninDepan.setDate(seninDepan.getDate() + 7);
+
+const mingguIni = tugas.filter(function (t) {
+  const d = new Date(t.deadline + 'T00:00');
+  return d >= senin && d < seninDepan;
+});
+const beres = mingguIni.filter(t => t.selesai).length;
+
+document.querySelector('#progresTeks').textContent = mingguIni.length
+  ? '📊 Minggu ini: ' + beres + ' dari ' + mingguIni.length + ' tugas beres'
+  : '📊 Belum ada deadline minggu ini';
+document.querySelector('#progresBar').max = mingguIni.length || 1;
+document.querySelector('#progresBar').value = beres;
+
     document.querySelector('#tabAktif').classList.toggle('dipilih', !lihatSelesai);
     document.querySelector('#tabSelesai').classList.toggle('dipilih', lihatSelesai);
 
