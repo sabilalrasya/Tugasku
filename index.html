@@ -135,6 +135,13 @@
         item.appendChild(tombol);
         daftar.appendChild(item);
       });
+      if (daftar.children.length === 0) {
+        daftar.innerHTML = '<p style="text-align:center; padding:24px; color:#64748b;">' +
+         (lihatSelesai
+          ? '<span style="font-size:48px">📭</span><br>Belum ada yang beres. Yuk, cicil satu!'
+          : '<span style="font-size:48px">🛌</span><br>Kosong melompong! Waktunya rebahan') +
+        '</p>';
+}
     }
 
     form.addEventListener('submit', function (event) {
