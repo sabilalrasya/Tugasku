@@ -89,6 +89,8 @@ document.querySelector('#progresBar').value = beres;
     daftar.innerHTML = '';
 
     tugas.forEach(function (t) {
+        const kata = document.querySelector('#cari').value.toLowerCase();
+        if (!(t.nama + ' ' + (t.matkul || '')).toLowerCase().includes(kata)) return;
         if (Boolean(t.selesai) !== lihatSelesai) return;
         const item = document.createElement('li');
 
@@ -135,6 +137,9 @@ document.querySelector('#progresBar').value = beres;
         daftar.appendChild(item);
     });
 
+    if (document.querySelector('#cari').value && daftar.children.length === 0) {
+        daftar.innerHTML = '<p style="text-align:center">🕵️ Nggak ketemu, coba kata lain.</p>';
+    }
     if (daftar.children.length === 0) {
         daftar.innerHTML = '<p style="text-align:center; padding:24px; color:#64748b;">' +
             (lihatSelesai
@@ -177,3 +182,5 @@ tombolGelap.onclick = function () {
   localStorage.setItem('tema', gelap ? 'gelap' : 'terang');
   pasangTema(gelap);
 };
+
+document.querySelector('#cari').oninput = tampilkan;
