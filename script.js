@@ -162,3 +162,18 @@ form.addEventListener('submit', function (event) {
 
 tampilkan();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+
+const tombolGelap = document.querySelector('#tombolGelap');
+
+function pasangTema(gelap) {
+  document.body.classList.toggle('gelap', gelap);
+  tombolGelap.textContent = gelap ? '☀️' : '🌙';
+}
+
+pasangTema(localStorage.getItem('tema') === 'gelap');
+
+tombolGelap.onclick = function () {
+  const gelap = !document.body.classList.contains('gelap');
+  localStorage.setItem('tema', gelap ? 'gelap' : 'terang');
+  pasangTema(gelap);
+};
