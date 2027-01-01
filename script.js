@@ -117,6 +117,9 @@ document.querySelector('#progresBar').value = beres;
 
         buatTombol(item, t.selesai ? 'Kembalikan' : 'Selesai', function () {
             t.selesai = !t.selesai;
+            if (t.selesai && window.confetti) {
+                confetti({ particleCount: 120, spread: 80, origin: { y: 0.7 } });
+            }
             tampilkan();
         });
         if (!t.selesai) buatTombol(item, '📅 Kalender', () => keKalender(t));
