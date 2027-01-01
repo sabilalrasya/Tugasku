@@ -44,6 +44,7 @@ function keKalender(t) {
 let yangDiedit = null;
 
 function editTugas(t) {
+  document.querySelector('#lipatForm').open = true; 
   yangDiedit = t;
   ['nama', 'matkul', 'deadline', 'jadwal'].forEach(function (id) {
     document.querySelector('#' + id).value = t[id] || '';
@@ -228,3 +229,11 @@ document.querySelector('#hapusSemua').onclick = function () {
   tampilkan();
 };
 
+const lipatForm = document.querySelector('#lipatForm');
+form.addEventListener('submit', () => { lipatForm.open = false; });
+lipatForm.addEventListener('toggle', function () {
+  if (lipatForm.open) return;
+  yangDiedit = null;
+  form.reset();
+  form.querySelector('button').textContent = '+ Tambahkan Tugasmu';
+});
