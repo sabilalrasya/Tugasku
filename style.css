@@ -129,3 +129,6 @@ body.gelap li { background: #1e293b; }
 
 #cari { margin-top: 12px; padding: 10px 16px; border: 2px solid #c4b5fd; border-radius: 999px; background: white; color: #1e1b4b; }
 body.gelap #cari { background: #1e293b; color: #e2e8f0; }
+
+#cadangkan, #pulihkan, #salin, #tempel { background: #ede9fe; color: #4f46e5; margin: 0 8px 8px 0; }
+#berkas { display: none; }
