@@ -43,3 +43,19 @@ button.hapus, #hapusSemua { color:#b42318; }
 .baris svg { flex:none; margin-top:2px; color:var(--utama); }
 .baris p { flex:1; }
 .ikon { display:inline-flex; padding:12px; margin-bottom:10px; border-radius:10px; background:var(--lembut); color:var(--utama); }
+h1 { font-family:Fraunces,Georgia,serif; font-size:27px; }
+.ringkas { background:#2f5d46; border-color:#2f5d46; color:#fff; padding:16px; }
+.ringkas #progresTeks, .ringkas .baris svg { color:#dbe8df; }
+#persen { font-family:Fraunces,Georgia,serif; font-size:40px; line-height:1; margin:4px 0 12px; }
+#persen:empty { display:none; }
+progress { appearance:none; border:0; border-radius:4px; overflow:hidden; background:#ffffff40; }
+progress::-webkit-progress-bar { background:#ffffff40; }
+progress::-webkit-progress-value { background:#fff; transition:width .4s; }
+progress::-moz-progress-bar { background:#fff; }
+.matkul { display:inline-block; background:var(--lembut); color:var(--teks); font-size:12px; font-weight:600; padding:3px 8px; border-radius:6px; margin-bottom:6px; }
+.notif + .matkul { display:table; }
+li { animation:muncul .25s ease-out; }
+button { transition:transform .1s; }
+button:active { transform:scale(.96); }
+@keyframes muncul { from { opacity:0; transform:translateY(6px); } }
+@media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
