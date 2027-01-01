@@ -1,4 +1,8 @@
-# Tugasku
+# TugasKu
+
+Aplikasi pencatat tugas kuliah, biar deadline nggak kelewat.
+
+**Coba di sini:** https://sabilalrasya.github.io/Tugasku/
 
 ## Masalah
 Mahasiswa sering kewalahan dan lupa dalam menyusun tugas perkuliahan mereka, karena jadwal perkuliahan yang padat, tugas yang menumpuk, pekerjaan, dan aktivitas lainnya.
@@ -6,39 +10,56 @@ Mahasiswa sering kewalahan dan lupa dalam menyusun tugas perkuliahan mereka, kar
 ## Pengguna
 Mahasiswa.
 
-## Fitur Wajib
-1. Tambah Tugas.
-2. Urutan Deadline.
-3. Tandai Selesai.
-
-## Belum Dikerjakan Dulu
-- Login
-- Notifikasi
-
-## Coba di Sini
-https://sabilalrasya.github.io/Tugasku/
-
-## Fitur Versi 1
-- Tambah tugas dengan deadline dan jadwal pengerjaan
+## Fitur
+**Kelola tugas**
+- Tambah dan edit tugas: nama, mata kuliah, deadline, dan jadwal pengerjaan
 - Urut otomatis berdasarkan deadline
-- Tandai selesai
-- Data tersimpan di browser
-- Label pengingat deadline
-- Kembalikan tugas yang selesai
-- Mata kuliah di setiap tugas
-- Tampilan sapaan dan ringkasan
-- Tampilan saat kosong 
-- Warna kartu sesuai urgensi
+- Tandai selesai atau kembalikan
+- Hapus tugas selesai satu per satu atau sekaligus
+- Cari berdasarkan nama tugas atau mata kuliah
 
-## Masukan Pengguna
-- User 1: deskripsi aplikasi, teks tombol, judul form
-- User 2: pengaturan waktu pengerjaan
+**Pengingat dan motivasi**
+- Label dan warna urgensi (telat, hari ini, besok)
+- Tambah deadline ke kalender
+- Sapaan, ringkasan, dan progres mingguan
+- Confetti saat tugas selesai
 
-## Yang Saya Pelajari
+**Lainnya**
+- Mode gelap
+- Cadangkan dan pulihkan data
+- Bisa diinstal di HP dan laptop, dan dibuka offline (PWA)
+- Data tersimpan di perangkat masing-masing
+
+## Tampilan
+| Android | iPhone | Laptop |
+|---|---|---|
+| ![Android](screenshots/android.jpeg) | ![iPhone](screenshots/iphone.jpeg) | ![Laptop](screenshots/laptop.png) |
+
+## Teknologi
+HTML, CSS, JavaScript, GitHub Pages.
+
+| File | Isi |
+|---|---|
+| `index.html` | Kerangka halaman |
+| `style.css` | Tampilan |
+| `script.js` | Cara kerja aplikasi |
+| `sw.js`, `manifest.json` | Instalasi dan mode offline |
+
+## Cara saya mengerjakan
+Rencana, sketsa, Issues dan papan Projects, branch dan pull request, tes, rilis, lalu perbaikan dari masukan.
+
+## Masukan pengguna
+- **User 1:** deskripsi aplikasi, teks tombol, judul form
+- **User 2:** pengaturan waktu pengerjaan
+
+Diuji di Android, iPhone, dan laptop.
+
+## Yang saya pelajari
 - Dengan Issues, pekerjaan proyek jadi lebih terstruktur. Kebiasaan ini sangat bermanfaat untuk proyek saya berikutnya.
-- Masukan pengguna sangat penting dalam pengembangan proyek. Dari berbagai pendapat mereka, saya bisa menyesuaikan aplikasi dengan kebutuhan mereka.
+- Masukan pengguna sangat penting. Dari berbagai pendapat mereka, saya bisa menyesuaikan aplikasi dengan kebutuhan mereka.
+- Kode yang hilang bisa dipulihkan lewat riwayat Git.
 
-## Rencana Versi 2
+## Rencana berikutnya
 - Login
 - Notifikasi
 
