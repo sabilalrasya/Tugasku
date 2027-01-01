@@ -234,3 +234,6 @@ li button:first-of-type {
   padding: 8px 12px;
   margin-top: 10px;
 }
+
+#lipatForm[open] > summary { font-size: 0; background: #ede9fe; color: #4f46e5; }
+#lipatForm[open] > summary::after { content: '✕ Batal'; font-size: 15px; }
