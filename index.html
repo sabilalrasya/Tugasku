@@ -14,14 +14,18 @@
 </head>
 
 <body>
-  <button type="button" id="tombolGelap" aria-label="Ganti mode gelap">🌙</button>
-  <h1><img src="logo.svg" alt="" width="44" height="44" style="vertical-align:middle; margin-right:10px;">TugasKu</h1>
-  <p>Aplikasi pencatat tugas kuliah, biar deadline nggak kelewat.</p>
+<button type="button" id="tombolGelap" aria-label="Ganti mode gelap">🌙</button>
+<h1><img src="logo.svg" alt="" width="44" height="44" style="vertical-align:middle; margin-right:10px;">TugasKu</h1>
+<p>Aplikasi pencatat tugas kuliah, biar deadline nggak kelewat.</p>
+
+<div class="ringkas">
   <p id="ringkasan" style="font-weight:600; color:#4f46e5;"></p>
   <p id="progresTeks"></p>
   <progress id="progresBar"></progress>
+</div>
 
-  <h2>Tambah Tugas</h2>
+<details id="lipatForm">
+  <summary>+ Tambah Tugas</summary>
   <form>
     <p>Nama tugas: <input type="text" id="nama" required></p>
     <p>Mata kuliah (boleh kosong): <input type="text" id="matkul"></p>
@@ -29,16 +33,21 @@
     <p>Mau dikerjakan kapan? (boleh kosong): <input type="datetime-local" id="jadwal"></p>
     <button>+ Tambahkan Tugasmu</button>
   </form>
+</details>
 
-  <h2>Daftar Tugas</h2>
-  <button type="button" id="tabAktif">Aktif</button>
-  <button type="button" id="tabSelesai">Selesai</button>
-  <input type="search" id="cari" placeholder="🔍 Cari tugas atau mata kuliah...">
-  <button type="button" id="hapusSemua" hidden>🗑️ Hapus semua yang selesai</button>
-  <ul></ul>
+<h2>Daftar Tugas</h2>
+<button type="button" id="tabAktif">Aktif</button>
+<button type="button" id="tabSelesai">Selesai</button>
+<input type="search" id="cari" placeholder="🔍 Cari tugas atau mata kuliah...">
+<button type="button" id="hapusSemua" hidden>🗑️ Hapus semua yang selesai</button>
+<ul></ul>
+
+<details class="cadangan">
+  <summary>Cadangan data</summary>
   <button type="button" id="cadangkan">💾 Cadangkan file</button>
   <button type="button" id="pulihkan">📂 Pulihkan file</button>
-  <input type="file" id="berkas" accept=".txt,.json" hidden>
+</details>
+<input type="file" id="berkas" accept=".txt,.json" hidden>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script src="script.js"></script>
 </body>
