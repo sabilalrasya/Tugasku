@@ -43,14 +43,15 @@ function unduh(isi, tipe, nama) {
 // ========== 3. RINGKASAN & PROGRES ==========
 function perbaruiRingkasan() {
   const jam = new Date().getHours();
-  const sapa = jam < 11 ? '🌤️ Pagi' : jam < 15 ? '☀️ Siang' : jam < 18 ? '🌇 Sore' : '🌙 Malam';
+  const sapa = jam < 11 ? 'Pagi' : jam < 15 ? 'Siang' : jam < 18 ? 'Sore' : 'Malam';
   const jumlah = tugas.filter((t) => !t.selesai).length;
 
   let pesan;
-  if (jumlah === 0) pesan = 'Bersih total! Kamu keren banget 🏆';
-  else if (jumlah <= 2) pesan = 'Cuma ' + jumlah + ' tugas, sikat sekarang! ⚡';
-  else if (jumlah <= 5) pesan = 'Ada ' + jumlah + ' tugas, cicil yuk! 💪';
-  else pesan = 'Waduh, ' + jumlah + ' tugas! Mode serius ON 🔥';
+  if (jumlah === 0) pesan = 'Bersih total! Kamu keren banget';
+  else if (jumlah <= 2) pesan = 'Cuma ' + jumlah + ' tugas, sikat sekarang!';
+  else if (jumlah <= 5) pesan = 'Ada ' + jumlah + ' tugas, cicil yuk!';
+  else pesan = 'Waduh, ' + jumlah + ' tugas! Mode serius ON';
+  $('#jumlah').textContent = jumlah + ' tugas aktif';
   $('#ringkasan').textContent = sapa + ', Pejuang Deadline! ' + pesan;
 }
 
@@ -68,8 +69,8 @@ function perbaruiProgres() {
   const beres = mingguIni.filter((t) => t.selesai).length;
 
   $('#progresTeks').textContent = mingguIni.length
-    ? '📊 Minggu ini: ' + beres + ' dari ' + mingguIni.length + ' tugas beres'
-    : '📊 Belum ada deadline minggu ini';
+    ? 'Minggu ini: ' + beres + ' dari ' + mingguIni.length + ' tugas beres (' + Math.round((beres / mingguIni.length) * 100) + '%)'
+    : 'Belum ada deadline minggu ini';
   $('#progresBar').max = mingguIni.length || 1;
   $('#progresBar').value = beres;
 }
@@ -82,13 +83,13 @@ function tandaiUrgensi(item, t) {
 
   if (sisa < 0) {
     warna = '#ef4444';
-    buatBaris(item, '😱 Telat nih!', 'notif');
+    buatBaris(item, 'Telat nih!', 'notif');
   } else if (sisa === 0) {
     warna = '#f97316';
-    buatBaris(item, '🏃 Gas hari ini!', 'notif');
+    buatBaris(item, 'Gas hari ini!', 'notif');
   } else if (sisa === 1) {
     warna = '#eab308';
-    buatBaris(item, '👀 Besok lho!', 'notif');
+    buatBaris(item, 'Besok lho!', 'notif');
   }
   item.style.borderLeft = '8px solid ' + warna;
 }
@@ -96,7 +97,7 @@ function tandaiUrgensi(item, t) {
 function gantiStatus(t) {
   t.selesai = !t.selesai;
   if (t.selesai && window.confetti) {
-    confetti({ particleCount: 120, spread: 80, origin: { y: 0.7 } });
+    confetti({ particleCount: 80, colors: ['#2f5d46', '#8fb39c', '#e0c068'], spread: 80, origin: { y: 0.7 } });
   }
   tampilkan();
 }
@@ -113,33 +114,29 @@ function buatKartu(t) {
   if (!t.selesai) tandaiUrgensi(item, t);
 
   buatBaris(item, t.nama, 'judul');
-  if (t.matkul) buatBaris(item, '📚 ' + t.matkul, 'info');
-  buatBaris(item, '📅 Deadline: ' + keTanggal(t.deadline).toLocaleDateString('id-ID', format), 'info');
+  if (t.matkul) buatBaris(item, '' + t.matkul, 'info');
+  buatBaris(item, 'Deadline: ' + keTanggal(t.deadline).toLocaleDateString('id-ID', format), 'info');
   if (t.jadwal) {
     const jadwal = new Date(t.jadwal).toLocaleString('id-ID', { ...format, hour: '2-digit', minute: '2-digit' });
-    buatBaris(item, '⏰ Dikerjakan: ' + jadwal, 'info');
+    buatBaris(item, 'Dikerjakan: ' + jadwal, 'info');
   }
 
   buatTombol(item, t.selesai ? 'Kembalikan' : 'Selesai', () => gantiStatus(t));
   if (t.selesai) {
     buatTombol(item, 'Hapus', () => hapusTugas(t)).className = 'hapus';
   } else {
-    buatTombol(item, '📅 Kalender', () => keKalender(t));
-    buatTombol(item, '✏️ Edit', () => editTugas(t));
+    buatTombol(item, 'Kalender', () => keKalender(t));
+    buatTombol(item, 'Edit', () => editTugas(t));
   }
   return item;
 }
 
 function tampilkanKosong() {
-  if ($('#cari').value) {
-    daftar.innerHTML = '<p style="text-align:center">🕵️ Nggak ketemu, coba kata lain.</p>';
-    return;
-  }
-  daftar.innerHTML = '<p style="text-align:center; padding:24px; color:#64748b;">' +
-    (lihatSelesai
-      ? '<span style="font-size:48px">📭</span><br>Belum ada yang beres. Yuk, cicil satu!'
-      : '<span style="font-size:48px">🛌</span><br>Kosong melompong! Waktunya rebahan') +
-    '</p>';
+  let pesan = lihatSelesai ? 'Belum ada yang beres. Yuk, cicil satu!' : 'Kosong melompong! Waktunya rebahan';
+  if ($('#cari').value) pesan = 'Nggak ketemu, coba kata lain.';
+  let ikon = lihatSelesai ? '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.500-6.900A2 2 0 0 0 16.700 4H7.300a2 2 0 0 0-1.800 1.100z"/></svg>' : '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2M14 2v2M6 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/></svg>';
+  if ($('#cari').value) ikon = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.300-4.300"/></svg>';
+  daftar.innerHTML = '<li class="kosong"><span class="ikon">' + ikon + '</span><br>' + pesan + '</li>';
 }
 
 function tampilkan() {
@@ -269,7 +266,6 @@ $('#hapusSemua').onclick = () => {
 
 function pasangTema(gelap) {
   document.body.classList.toggle('gelap', gelap);
-  tombolGelap.textContent = gelap ? '☀️' : '🌙';
 }
 
 tombolGelap.onclick = () => {
