@@ -121,3 +121,8 @@ li button.hapus {
 }
 #progresTeks { font-weight: 600; margin-bottom: 6px; }
 #progresBar { width: 100%; height: 14px; accent-color: #6d3ae0; }
+#tombolGelap { float: right; background: #ede9fe; font-size: 18px; }
+body.gelap { background: #0f172a; color: #e2e8f0; }
+body.gelap h1 + p, body.gelap .info { color: #94a3b8; }
+body.gelap #ringkasan { color: #a5b4fc !important; }
+body.gelap li { background: #1e293b; }
