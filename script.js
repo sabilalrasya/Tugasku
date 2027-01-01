@@ -53,6 +53,7 @@ function editTugas(t) {
 }
 
 function tampilkan() {
+document.querySelector('#hapusSemua').hidden = !(lihatSelesai && tugas.some(t => t.selesai));
 const senin = new Date();
 senin.setHours(0, 0, 0, 0);
 senin.setDate(senin.getDate() - ((senin.getDay() + 6) % 7));
@@ -216,5 +217,14 @@ document.querySelector('#pulihkan').onclick = () => berkas.click();
 berkas.onchange = async function () {
   if (berkas.files[0]) pulihkanData(await berkas.files[0].text());
   berkas.value = '';
+};
+
+document.querySelector('#hapusSemua').onclick = function () {
+  const jumlah = tugas.filter(t => t.selesai).length;
+  if (!confirm('Hapus permanen ' + jumlah + ' tugas yang sudah selesai?')) return;
+  for (let i = tugas.length - 1; i >= 0; i--) {
+    if (tugas[i].selesai) tugas.splice(i, 1);
+  }
+  tampilkan();
 };
 
