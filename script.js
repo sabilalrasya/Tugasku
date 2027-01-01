@@ -69,8 +69,9 @@ function perbaruiProgres() {
   const beres = mingguIni.filter((t) => t.selesai).length;
 
   $('#progresTeks').textContent = mingguIni.length
-    ? 'Minggu ini: ' + beres + ' dari ' + mingguIni.length + ' tugas beres (' + Math.round((beres / mingguIni.length) * 100) + '%)'
+    ? 'Minggu ini: ' + beres + ' dari ' + mingguIni.length + ' tugas beres'
     : 'Belum ada deadline minggu ini';
+  $('#persen').textContent = mingguIni.length ? Math.round((beres / mingguIni.length) * 100) + '%' : '';
   $('#progresBar').max = mingguIni.length || 1;
   $('#progresBar').value = beres;
 }
@@ -113,8 +114,8 @@ function buatKartu(t) {
 
   if (!t.selesai) tandaiUrgensi(item, t);
 
+  if (t.matkul) buatBaris(item, t.matkul, 'matkul');
   buatBaris(item, t.nama, 'judul');
-  if (t.matkul) buatBaris(item, '' + t.matkul, 'info');
   buatBaris(item, 'Deadline: ' + keTanggal(t.deadline).toLocaleDateString('id-ID', format), 'info');
   if (t.jadwal) {
     const jadwal = new Date(t.jadwal).toLocaleString('id-ID', { ...format, hour: '2-digit', minute: '2-digit' });
