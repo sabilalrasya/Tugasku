@@ -218,16 +218,3 @@ berkas.onchange = async function () {
   berkas.value = '';
 };
 
-document.querySelector('#salin').onclick = async function () {
-  try {
-    await navigator.clipboard.writeText(JSON.stringify(tugas));
-    alert('Tersalin! Tempel di Notes atau kirim ke WhatsApp sendiri.');
-  } catch (e) {
-    prompt('Salin manual teks ini:', JSON.stringify(tugas));
-  }
-};
-
-document.querySelector('#tempel').onclick = function () {
-  const teks = prompt('Tempel teks cadangan di sini:');
-  if (teks) pulihkanData(teks);
-};
