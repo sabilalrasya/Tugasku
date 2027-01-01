@@ -184,3 +184,50 @@ tombolGelap.onclick = function () {
 };
 
 document.querySelector('#cari').oninput = tampilkan;
+
+const berkas = document.querySelector('#berkas');
+
+function pulihkanData(teks) {
+  try {
+    const data = JSON.parse(teks);
+    const sah = Array.isArray(data) && data.every(t =>
+      typeof t.nama === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(t.deadline));
+    if (!sah) throw new Error('bukan cadangan');
+    if (confirm('Ganti semua tugas sekarang dengan ' + data.length + ' tugas dari cadangan?')) {
+      tugas.length = 0;
+      tugas.push(...data);
+      tampilkan();
+    }
+  } catch (e) {
+    alert('Ini bukan cadangan TugasKu, atau teksnya terpotong.');
+  }
+}
+
+document.querySelector('#cadangkan').onclick = function () {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(tugas)], { type: 'application/octet-stream' }));
+  link.download = 'cadangan-tugasku.txt';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+};
+
+document.querySelector('#pulihkan').onclick = () => berkas.click();
+berkas.onchange = async function () {
+  if (berkas.files[0]) pulihkanData(await berkas.files[0].text());
+  berkas.value = '';
+};
+
+document.querySelector('#salin').onclick = async function () {
+  try {
+    await navigator.clipboard.writeText(JSON.stringify(tugas));
+    alert('Tersalin! Tempel di Notes atau kirim ke WhatsApp sendiri.');
+  } catch (e) {
+    prompt('Salin manual teks ini:', JSON.stringify(tugas));
+  }
+};
+
+document.querySelector('#tempel').onclick = function () {
+  const teks = prompt('Tempel teks cadangan di sini:');
+  if (teks) pulihkanData(teks);
+};
