@@ -132,3 +132,5 @@ body.gelap #cari { background: #1e293b; color: #e2e8f0; }
 
 #cadangkan, #pulihkan { background: #ede9fe; color: #4f46e5; margin: 0 8px 8px 0; }
 #berkas { display: none; }
+
+#hapusSemua { background: #fee2e2; color: #b91c1c; margin-top: 12px; }
