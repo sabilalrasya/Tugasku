@@ -13,3 +13,25 @@ progress::-webkit-progress-value { transition: none; }
 @keyframes geser { from { opacity: 0; transform: translateY(-12px); } }
 
 @media (prefers-reduced-motion: reduce) { .judul { transition: none; } }
+
+/* ringkasan */
+.ringkas { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; }
+.ringkas > * { grid-column: 1 / -1; }
+.ringkas > .baris:nth-of-type(2) { grid-column: 1; align-self: end; }
+.ringkas > .baris:nth-of-type(2) svg { display: none; }
+#progresTeks { white-space: pre-line; font-size: 13px; }
+.ringkas > #persen { grid-column: 2; align-self: end; font-size: 26px; margin: 0 0 8px; }
+.ringkas > #persen:empty { display: none; }
+progress[hidden] { display: none; }
+progress::-webkit-progress-value { background: #4ade80; }
+progress::-moz-progress-bar { background: #4ade80; }
+
+/* kartu padat */
+.atas { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+.atas .matkul { margin: 0; }
+.atas .mundur { margin: 0 0 0 auto; white-space: nowrap; }
+.aksi { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+li .aksi button { margin: 0; min-height: 36px; display: inline-flex; align-items: center; gap: 6px; }
+li .aksi button.ikon-saja { width: 36px; justify-content: center; padding: 0; background: var(--kartu); color: var(--teks); border-color: var(--garis); }
+li .aksi button.ikon-saja:first-of-type, li .aksi button.ikon-saja:nth-of-type(2) { margin-left: 0; }
+li .aksi button:first-of-type { margin-right: auto; }
