@@ -51,7 +51,6 @@ function perbaruiRingkasan() {
   else if (jumlah <= 2) pesan = 'Cuma ' + jumlah + ' tugas, sikat sekarang!';
   else if (jumlah <= 5) pesan = 'Ada ' + jumlah + ' tugas, cicil yuk!';
   else pesan = 'Waduh, ' + jumlah + ' tugas! Mode serius ON';
-  $('#jumlah').textContent = jumlah + ' tugas aktif';
   $('#ringkasan').textContent = sapa + ', Pejuang Deadline! ' + pesan;
 }
 
@@ -95,13 +94,22 @@ function tandaiUrgensi(item, t) {
   item.style.borderLeft = '8px solid ' + warna;
 }
 
-function gantiStatus(t) {
-  t.selesai = !t.selesai;
-  if (t.selesai && window.confetti) {
-    confetti({ particleCount: 80, colors: ['#2f5d46', '#8fb39c', '#e0c068'], spread: 80, origin: { y: 0.7 } });
+
+
+function gantiStatus(t, kartu) {
+  if (!t.selesai && window.confetti) {
+    confetti({ particleCount: 80, colors: ['#2f5d46', '#8fb39c', '#e0c068'], origin: { y: 0.7 } });
   }
-  tampilkan();
+  kartu.classList.add('pergi');
+  kartu.querySelectorAll('button').forEach((b) => (b.disabled = true));
+  setTimeout(() => {
+    t.selesai = !t.selesai;
+    tampilkan();
+  }, 250);
 }
+
+
+
 
 function hapusTugas(t) {
   if (!confirm('Hapus permanen "' + t.nama + '"?')) return;
@@ -121,8 +129,7 @@ function buatKartu(t) {
     const jadwal = new Date(t.jadwal).toLocaleString('id-ID', { ...format, hour: '2-digit', minute: '2-digit' });
     buatBaris(item, 'Dikerjakan: ' + jadwal, 'info');
   }
-
-  buatTombol(item, t.selesai ? 'Kembalikan' : 'Selesai', () => gantiStatus(t));
+    buatTombol(item, t.selesai ? 'Kembalikan' : 'Selesai', () => gantiStatus(t, item));
   if (t.selesai) {
     buatTombol(item, 'Hapus', () => hapusTugas(t)).className = 'hapus';
   } else {
@@ -141,6 +148,8 @@ function tampilkanKosong() {
 }
 
 function tampilkan() {
+  $('#tabAktif').textContent = 'Aktif ' + tugas.filter((t) => !t.selesai).length;
+  $('#tabSelesai').textContent = 'Selesai ' + tugas.filter((t) => t.selesai).length;
   tugas.sort((a, b) => a.deadline.localeCompare(b.deadline));
   localStorage.setItem('tugas', JSON.stringify(tugas));
 
