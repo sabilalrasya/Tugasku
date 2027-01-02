@@ -1,0 +1,15 @@
+/* 1. coretan berjalan */
+.judul { display: table; background: linear-gradient(var(--utama), var(--utama)) no-repeat left center / 0 2px; transition: background-size .4s ease-out; }
+li.dicoret .judul { background-size: 100% 2px; }
+
+/* 2. progres digerakkan oleh efek.js */
+progress::-webkit-progress-value { transition: none; }
+
+/* 3. hitung mundur */
+.mundur { display: table; margin-top: 8px; padding: 3px 8px; border-radius: 6px; background: var(--lembut); font-size: 12px; font-weight: 600; }
+
+/* 4. form bergeser terbuka */
+#lipatForm[open] form { animation: geser .25s ease-out; }
+@keyframes geser { from { opacity: 0; transform: translateY(-12px); } }
+
+@media (prefers-reduced-motion: reduce) { .judul { transition: none; } }
