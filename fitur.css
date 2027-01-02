@@ -1,0 +1,16 @@
+textarea { display: block; width: 100%; margin-top: 6px; padding: 9px 12px; font: inherit; font-weight: 400; color: var(--teks); background: var(--kartu); border: 1px solid var(--garis); border-radius: 8px; resize: vertical; }
+.catatan { white-space: pre-line; overflow-wrap: anywhere; }
+
+.chip { display: flex; gap: 6px; margin-top: 10px; }
+.chip button { font-size: 12px; padding: 5px 12px; border-radius: 999px; }
+.chip button.dipilih { background: var(--lembut); color: var(--teks); border-color: var(--utama); }
+.chip[hidden], .kalender[hidden], #cari[hidden] { display: none; }
+
+.kalender { margin-top: 12px; padding: 12px; background: var(--kartu); border: 1px solid var(--garis); border-radius: 10px; }
+.nav { display: flex; justify-content: space-between; align-items: center; }
+.kisi { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; margin-top: 10px; text-align: center; }
+.kisi small { color: var(--redup); }
+.kisi button { position: relative; padding: 8px 0; border-color: transparent; }
+.kisi button.hari-ini { border-color: var(--utama); }
+.kisi button.terpilih { background: var(--utama); color: #fff; }
+.kisi button.ada::after { content: ""; position: absolute; bottom: 3px; left: calc(50% - 2px); width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
