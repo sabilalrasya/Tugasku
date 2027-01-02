@@ -124,10 +124,10 @@ function buatKartu(t) {
 
   if (t.matkul) buatBaris(item, t.matkul, 'matkul');
   buatBaris(item, t.nama, 'judul');
-  buatBaris(item, 'Deadline: ' + keTanggal(t.deadline).toLocaleDateString('id-ID', format), 'info');
+  buatBaris(item, 'Deadline: ' + keTanggal(t.deadline).toLocaleDateString('id-ID', format), 'info deadline');
   if (t.jadwal) {
     const jadwal = new Date(t.jadwal).toLocaleString('id-ID', { ...format, hour: '2-digit', minute: '2-digit' });
-    buatBaris(item, 'Dikerjakan: ' + jadwal, 'info');
+    buatBaris(item, 'Dikerjakan: ' + jadwal, 'info jadwal');
   }
     buatTombol(item, t.selesai ? 'Kembalikan' : 'Selesai', () => gantiStatus(t, item));
   if (t.selesai) {
