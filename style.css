@@ -59,3 +59,21 @@ button { transition:transform .1s; }
 button:active { transform:scale(.96); }
 @keyframes muncul { from { opacity:0; transform:translateY(6px); } }
 @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
+
+/* ikon kaca pembesar (gaya Lucide) */
+#cari { padding-left: 38px; background: var(--kartu) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237c877a' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") no-repeat 12px center; }
+
+/* interaktif */
+button, summary, li, input { transition: transform .15s, box-shadow .15s, filter .15s, border-color .15s; }
+input:focus { outline: none; border-color: var(--utama); box-shadow: 0 0 0 3px var(--lembut); }
+button:active, summary:active { transform: scale(.96); }
+@media (hover: hover) {
+  button:hover, summary:hover { filter: brightness(.95); transform: translateY(-1px); }
+  li:not(.kosong):hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(31, 42, 35, .08); }
+}
+
+button:active, summary:active { transform: scale(.9); }
+@media (hover: hover) {
+  button:hover, summary:hover { transform: translateY(-3px); box-shadow: 0 6px 14px rgba(47, 93, 70, .3); }
+  li:not(.kosong):hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(47, 93, 70, .22); border-color: var(--utama); }
+}
