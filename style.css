@@ -77,3 +77,4 @@ button:active, summary:active { transform: scale(.9); }
   button:hover, summary:hover { transform: translateY(-3px); box-shadow: 0 6px 14px rgba(47, 93, 70, .3); }
   li:not(.kosong):hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(47, 93, 70, .22); border-color: var(--utama); }
 }
+
